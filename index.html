@@ -1,49 +1,1121 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pizzeria bella Napoli</title>
-  <style>
-    body { font-family: Arial, sans-serif; background: #1a1a1a; color: #fff; padding: 20px; }
-    h1 { color: #00b4d8; }
-    .tm-tab-content { margin-bottom: 30px; padding: 15px; background: #262626; border-radius: 8px; }
-    .tm-list-item { display: flex; align-items: center; gap: 15px; margin: 15px 0; padding: 10px; background: #333; border-radius: 6px; }
-    .tm-list-item-img { width: 100px; height: 100px; object-fit: cover; border-radius: 6px; }
-    .tm-list-item-price { color: #00b4d8; margin-left: 10px; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pizzeria · Menu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0907; --bg-2:#100d0a;
+    --surface:#161210; --card:#1c1714; --card-2:#221c17;
+    --line:#2b2420; --line-soft:#332b25;
+    --gold:#d4a24e; --gold-2:#e8c583; --gold-deep:#a87b2a;
+    --red:#c84040; --red-deep:#9c2f2f;
+    --cream:#f5eee3; --cream-2:#e8ddc9; --muted:#9b8f80; --muted-2:#6f6457;
+    --shadow-sm:0 4px 14px -6px rgba(0,0,0,.7);
+    --shadow:0 24px 50px -20px rgba(0,0,0,.95);
+    --shadow-gold:0 20px 40px -14px rgba(212,162,78,.35);
+    --radius:18px; --radius-sm:12px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  html{scroll-behavior:smooth; -webkit-font-smoothing:antialiased}
+  body{
+    font-family:'Inter', system-ui, sans-serif;
+    background:
+      radial-gradient(1400px 700px at 85% -15%, rgba(212,162,78,.09), transparent 55%),
+      radial-gradient(1000px 550px at -10% 30%, rgba(200,64,64,.07), transparent 50%),
+      radial-gradient(800px 400px at 50% 120%, rgba(212,162,78,.06), transparent 60%),
+      var(--bg);
+    color:var(--cream); min-height:100vh; line-height:1.55; overflow-x:hidden;
+    letter-spacing:.01em;
+  }
+  h1,h2,h3{font-family:'Playfair Display', Georgia, serif; font-weight:700; letter-spacing:.005em}
+  img{display:block; max-width:100%}
+  button{font-family:inherit; cursor:pointer; border:none; background:none; color:inherit}
+  .hidden{display:none !important}
+
+  /* ============ TOPBAR ============ */
+  .topbar{
+    position:sticky; top:0; z-index:40;
+    display:flex; align-items:center; justify-content:space-between; gap:20px;
+    padding:14px clamp(16px,4vw,48px);
+    background:rgba(11,9,7,.72);
+    backdrop-filter:blur(20px) saturate(140%);
+    border-bottom:1px solid var(--line);
+  }
+  .brand{display:flex; align-items:center; gap:14px}
+  .logo{
+    width:50px; height:50px; flex-shrink:0;
+    transition:transform .35s cubic-bezier(.34,1.56,.64,1);
+    filter:drop-shadow(0 6px 14px rgba(212,162,78,.35));
+  }
+  .brand:hover .logo{transform:rotate(-6deg) scale(1.06)}
+  .brand h1{
+    font-size:1.28rem; color:var(--gold-2); line-height:1; font-weight:700;
+    letter-spacing:.4px;
+  }
+  .brand .tagline{
+    font-size:.66rem; color:var(--muted); letter-spacing:2.5px; text-transform:uppercase;
+    margin-top:4px; font-weight:600;
+  }
+  .topnav{display:flex; align-items:center; gap:6px}
+  .topnav a{
+    color:var(--muted); text-decoration:none; padding:9px 16px; border-radius:10px;
+    font-size:.86rem; font-weight:500; transition:.25s;
+  }
+  .topnav a:hover{color:var(--cream); background:var(--card)}
+  .cart-btn{
+    display:flex; align-items:center; gap:9px; padding:11px 18px; border-radius:12px;
+    background:linear-gradient(145deg, var(--gold-2), var(--gold-deep));
+    color:#1a130a; font-weight:700; font-size:.86rem;
+    transition:transform .2s, box-shadow .2s;
+    box-shadow:var(--shadow-gold), inset 0 1px 0 rgba(255,255,255,.4);
+  }
+  .cart-btn:hover{transform:translateY(-2px); box-shadow:0 24px 40px -12px rgba(212,162,78,.5)}
+  .cart-btn .badge{
+    min-width:22px; height:22px; padding:0 6px; display:grid; place-items:center;
+    background:#1a130a; color:var(--gold-2); border-radius:11px; font-size:.74rem;
+    font-weight:800;
+  }
+
+  /* ============ HERO ============ */
+  .hero{
+    text-align:center; padding:clamp(60px,10vw,120px) 20px clamp(50px,7vw,90px);
+    position:relative; overflow:hidden;
+  }
+  .hero::before{
+    content:"🍕"; position:absolute; font-size:400px; opacity:.025; top:-40px; left:-40px;
+    transform:rotate(-15deg); pointer-events:none;
+  }
+  .hero::after{
+    content:"🍷"; position:absolute; font-size:350px; opacity:.025; bottom:-80px; right:-40px;
+    transform:rotate(15deg); pointer-events:none;
+  }
+  .hero-eyebrow{
+    display:inline-block; font-size:.72rem; letter-spacing:4px; text-transform:uppercase;
+    color:var(--gold); font-weight:700; padding:8px 20px; border-radius:30px;
+    border:1px solid var(--line); margin-bottom:26px; background:rgba(212,162,78,.05);
+  }
+  .hero h2{
+    font-size:clamp(2.2rem,5.5vw,4.2rem); line-height:1.05; font-style:italic;
+    background:linear-gradient(120deg, var(--cream) 20%, var(--gold-2) 70%, var(--gold));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    margin-bottom:22px; letter-spacing:-.01em;
+  }
+  .hero p{
+    color:var(--muted); font-size:clamp(.95rem,2vw,1.1rem); max-width:600px;
+    margin:0 auto 36px; line-height:1.7;
+  }
+  .cta{
+    display:inline-flex; align-items:center; gap:10px; padding:15px 36px; border-radius:14px;
+    text-decoration:none; background:linear-gradient(145deg, var(--red), var(--red-deep));
+    color:var(--cream); font-weight:700; letter-spacing:.3px; font-size:.95rem;
+    transition:transform .2s, box-shadow .2s;
+    box-shadow:0 16px 34px -12px rgba(200,64,64,.7), inset 0 1px 0 rgba(255,255,255,.2);
+  }
+  .cta:hover{transform:translateY(-3px); box-shadow:0 22px 40px -12px rgba(200,64,64,.85)}
+  .cta span{font-size:1.1em}
+
+  /* ============ CONTAINER ============ */
+  .container{max-width:1320px; margin:0 auto; padding:0 clamp(16px,4vw,44px) 120px}
+
+  /* ============ TOOLBAR ============ */
+  .menu-toolbar{
+    display:flex; flex-wrap:wrap; gap:16px; align-items:center; justify-content:space-between;
+    margin-bottom:44px; padding:18px 20px;
+    background:linear-gradient(180deg, var(--surface), var(--bg-2));
+    border:1px solid var(--line); border-radius:var(--radius);
+    box-shadow:var(--shadow-sm);
+    position:sticky; top:80px; z-index:30;
+    backdrop-filter:blur(20px);
+  }
+  .search-wrap{position:relative; flex:1 1 260px; min-width:220px}
+  .search-wrap svg{
+    position:absolute; left:14px; top:50%; transform:translateY(-50%);
+    width:18px; height:18px; color:var(--muted); pointer-events:none;
+  }
+  #searchInput{
+    width:100%; padding:13px 16px 13px 44px; border-radius:12px;
+    background:var(--card); border:1px solid var(--line); color:var(--cream);
+    font-size:.9rem; outline:none; transition:.25s; font-family:inherit;
+  }
+  #searchInput::placeholder{color:var(--muted-2)}
+  #searchInput:focus{
+    border-color:var(--gold); background:var(--card-2);
+    box-shadow:0 0 0 4px rgba(212,162,78,.12);
+  }
+  .tabs{display:flex; gap:6px; flex-wrap:wrap}
+  .tab{
+    padding:10px 18px; border-radius:11px; font-size:.82rem; font-weight:600;
+    color:var(--muted); background:transparent; border:1px solid transparent;
+    transition:.25s; letter-spacing:.01em;
+  }
+  .tab:hover{color:var(--cream); background:var(--card)}
+  .tab.active{
+    background:linear-gradient(145deg, var(--gold-2), var(--gold-deep));
+    color:#1a130a; box-shadow:0 10px 22px -10px rgba(212,162,78,.7);
+    font-weight:700;
+  }
+
+  /* ============ SEZIONI ============ */
+  .sezione{margin-bottom:70px; scroll-margin-top:160px}
+  .sezione-header{
+    display:flex; align-items:center; gap:20px; margin-bottom:28px;
+  }
+  .sezione-title{
+    display:flex; align-items:baseline; gap:14px; flex-wrap:wrap;
+  }
+  .sezione-header h2{
+    font-size:clamp(1.6rem,3.2vw,2.3rem); font-style:italic;
+    background:linear-gradient(120deg, var(--cream), var(--gold-2));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    position:relative;
+  }
+  .sezione-header h2::after{
+    content:""; position:absolute; left:0; bottom:-8px; height:2px; width:40px;
+    background:linear-gradient(90deg, var(--gold), transparent); border-radius:2px;
+  }
+  .sezione-count{
+    font-size:.74rem; color:var(--gold); background:rgba(212,162,78,.1);
+    padding:5px 14px; border-radius:20px; border:1px solid rgba(212,162,78,.3);
+    font-weight:600; letter-spacing:.5px; text-transform:uppercase;
+  }
+  .sezione-line{flex:1; height:1px; background:linear-gradient(90deg, var(--line), transparent)}
+
+  /* ============ GRID & CARD ============ */
+  .grid{display:grid; gap:24px; grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+  .card{
+    background:linear-gradient(180deg, var(--card), var(--surface));
+    border:1px solid var(--line); border-radius:var(--radius);
+    overflow:hidden; display:flex; flex-direction:column;
+    transition:transform .4s cubic-bezier(.4,0,.2,1), border-color .4s, box-shadow .4s;
+    animation:fadeUp .55s cubic-bezier(.4,0,.2,1) both;
+    position:relative;
+  }
+  @keyframes fadeUp{from{opacity:0; transform:translateY(24px)} to{opacity:1; transform:none}}
+  .card:hover{
+    transform:translateY(-8px); border-color:rgba(212,162,78,.45);
+    box-shadow:var(--shadow), 0 0 0 1px rgba(212,162,78,.1);
+  }
+
+  /* MEDIA con fallback elegante */
+  .card-media{
+    position:relative; height:200px; overflow:hidden; cursor:pointer;
+    background:linear-gradient(135deg, var(--c1, #2a241e), var(--c2, #1a1512));
+  }
+  .card-media::after{
+    content:""; position:absolute; inset:0;
+    background:linear-gradient(180deg, transparent 50%, rgba(0,0,0,.55) 100%);
+    pointer-events:none; z-index:1;
+  }
+  .media-fallback{
+    position:absolute; inset:0; display:grid; place-items:center;
+    font-size:72px; z-index:1;
+    filter:drop-shadow(0 8px 20px rgba(0,0,0,.5));
+    transition:transform .5s;
+  }
+  .card-media img{
+    position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+    z-index:2; transition:transform .6s cubic-bezier(.4,0,.2,1), opacity .4s;
+    opacity:0;
+  }
+  .card-media img.loaded{opacity:1}
+  .card:hover .card-media img{transform:scale(1.07)}
+  .card:hover .media-fallback{transform:scale(1.1) rotate(4deg)}
+  .badges{position:absolute; top:12px; left:12px; display:flex; gap:6px; flex-wrap:wrap; z-index:3}
+  .badge-tag{
+    font-size:.62rem; font-weight:800; letter-spacing:.8px; text-transform:uppercase;
+    padding:5px 10px; border-radius:20px; backdrop-filter:blur(10px);
+    box-shadow:0 4px 12px rgba(0,0,0,.3);
+  }
+  .badge-veg{background:rgba(80,180,110,.92); color:#06250f}
+  .badge-hot{background:rgba(220,70,50,.95); color:#fff}
+  .badge-new{background:rgba(212,162,78,.95); color:#1a130a}
+
+  .card-body{padding:20px; display:flex; flex-direction:column; gap:9px; flex:1}
+  .card-body h3{
+    font-size:1.12rem; color:var(--cream); font-weight:700; letter-spacing:.005em;
+  }
+  .card-body .desc{font-size:.83rem; color:var(--muted); flex:1; line-height:1.55}
+  .card-foot{
+    display:flex; align-items:center; justify-content:space-between;
+    margin-top:8px; gap:12px; padding-top:14px; border-top:1px solid var(--line-soft);
+  }
+  .price{
+    font-size:1.35rem; font-weight:800; color:var(--gold-2);
+    font-family:'Playfair Display', Georgia, serif; letter-spacing:.01em;
+  }
+  .add-btn{
+    display:flex; align-items:center; gap:7px;
+    padding:9px 15px; border-radius:11px; font-size:.78rem; font-weight:700;
+    background:var(--card-2); border:1px solid var(--line-soft); color:var(--cream);
+    transition:.25s; letter-spacing:.01em;
+  }
+  .add-btn:hover{
+    background:linear-gradient(145deg, var(--gold-2), var(--gold-deep));
+    color:#1a130a; border-color:var(--gold); transform:translateY(-1px);
+    box-shadow:0 8px 18px -8px rgba(212,162,78,.6);
+  }
+  .add-btn .plus{font-size:1.05em; font-weight:900}
+
+  .empty{text-align:center; color:var(--muted); padding:80px 20px; font-size:1.05rem}
+
+  /* ============ SEZIONE MAPPA ============ */
+  .mappa-sezione{
+    margin:80px auto 0; max-width:1320px; padding:0 clamp(16px,4vw,44px);
+  }
+  .mappa-header{
+    text-align:center; margin-bottom:36px;
+  }
+  .mappa-header h2{
+    font-size:clamp(1.8rem,3.6vw,2.6rem); font-style:italic;
+    background:linear-gradient(120deg, var(--cream), var(--gold-2));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    margin-bottom:10px;
+  }
+  .mappa-header p{color:var(--muted); font-size:.95rem; max-width:560px; margin:0 auto}
+  .mappa-grid{
+    display:grid; grid-template-columns:1.4fr 1fr; gap:24px; align-items:start;
+  }
+  .mappa-embed{
+    border-radius:var(--radius); overflow:hidden; border:1px solid var(--line);
+    box-shadow:var(--shadow); height:480px; background:var(--card);
+  }
+  .mappa-embed iframe{width:100%; height:100%; border:0; display:block; filter:grayscale(.2) contrast(1.05)}
+  .lista-pizzerie{display:flex; flex-direction:column; gap:10px; max-height:480px; overflow-y:auto; padding-right:4px}
+  .lista-pizzerie::-webkit-scrollbar{width:6px}
+  .lista-pizzerie::-webkit-scrollbar-thumb{background:var(--line); border-radius:3px}
+  .pizzeria-item{
+    display:flex; align-items:center; gap:14px; padding:14px 16px;
+    background:var(--card); border:1px solid var(--line); border-radius:14px;
+    text-decoration:none; color:var(--cream); transition:.25s;
+  }
+  .pizzeria-item:hover{
+    border-color:rgba(212,162,78,.5); background:var(--card-2);
+    transform:translateX(4px);
+  }
+  .pizzeria-icon{
+    width:38px; height:38px; flex-shrink:0; display:grid; place-items:center;
+    background:rgba(212,162,78,.12); border-radius:10px; font-size:18px;
+    color:var(--gold-2);
+  }
+  .pizzeria-info{flex:1; min-width:0}
+  .pizzeria-info b{display:block; font-size:.9rem; font-weight:600}
+  .pizzeria-info span{font-size:.76rem; color:var(--muted); display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .pizzeria-arrow{color:var(--muted-2); font-size:.9rem; transition:.2s}
+  .pizzeria-item:hover .pizzeria-arrow{color:var(--gold); transform:translateX(3px)}
+
+  /* ============ CARRELLO ============ */
+  .cart-panel{
+    position:fixed; top:0; right:0; height:100%; width:min(430px,100%);
+    background:linear-gradient(180deg, var(--surface), var(--bg-2));
+    border-left:1px solid var(--line);
+    transform:translateX(105%); transition:transform .4s cubic-bezier(.4,0,.2,1);
+    z-index:60; display:flex; flex-direction:column;
+    box-shadow:-40px 0 80px -25px rgba(0,0,0,.9);
+  }
+  .cart-panel.open{transform:none}
+  .cart-header{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:24px; border-bottom:1px solid var(--line);
+  }
+  .cart-header h3{color:var(--gold-2); font-size:1.4rem; font-style:italic}
+  #closeCart{
+    font-size:1.1rem; color:var(--muted); padding:8px 12px; border-radius:10px;
+    transition:.2s;
+  }
+  #closeCart:hover{background:var(--card); color:var(--cream)}
+  .cart-items{
+    flex:1; overflow-y:auto; padding:16px; display:flex; flex-direction:column; gap:12px;
+  }
+  .cart-items::-webkit-scrollbar{width:8px}
+  .cart-items::-webkit-scrollbar-thumb{background:var(--line); border-radius:4px}
+  .cart-empty{
+    text-align:center; color:var(--muted); margin-top:60px; font-size:.95rem; line-height:2;
+  }
+  .cart-empty .big{font-size:56px; display:block; margin-bottom:16px; opacity:.6}
+  .cart-row{
+    display:flex; gap:12px; align-items:center; padding:12px;
+    background:var(--card); border:1px solid var(--line); border-radius:14px;
+    animation:fadeUp .35s ease both;
+  }
+  .cart-row .thumb{
+    width:52px; height:52px; border-radius:11px; object-fit:cover; flex-shrink:0;
+    background:var(--card-2);
+  }
+  .cart-row .info{flex:1; min-width:0}
+  .cart-row .info b{
+    display:block; font-size:.9rem; white-space:nowrap; overflow:hidden;
+    text-overflow:ellipsis; font-weight:600;
+  }
+  .cart-row .info span{font-size:.78rem; color:var(--gold-2); font-weight:600}
+  .qty{
+    display:flex; align-items:center; gap:4px;
+    background:var(--bg-2); border-radius:10px; padding:3px;
+    border:1px solid var(--line-soft);
+  }
+  .qty button{
+    width:26px; height:26px; border-radius:7px; background:var(--card);
+    color:var(--cream); font-weight:800; transition:.15s; font-size:.95rem;
+  }
+  .qty button:hover{background:var(--gold); color:#1a130a}
+  .qty span{min-width:22px; text-align:center; font-size:.85rem; font-weight:700}
+  .cart-footer{
+    padding:22px; border-top:1px solid var(--line);
+    background:linear-gradient(180deg, var(--surface), var(--bg-2));
+  }
+  .totale{
+    display:flex; justify-content:space-between; align-items:baseline;
+    margin-bottom:18px;
+  }
+  .totale span:first-child{
+    font-size:.78rem; color:var(--muted); text-transform:uppercase;
+    letter-spacing:2px; font-weight:700;
+  }
+  .totale span:last-child{
+    font-weight:800; color:var(--gold-2); font-size:1.7rem;
+    font-family:'Playfair Display', Georgia, serif;
+  }
+  .checkout{
+    width:100%; padding:16px; border-radius:13px; font-weight:800; font-size:.92rem;
+    background:linear-gradient(145deg, var(--gold-2), var(--gold-deep)); color:#1a130a;
+    transition:transform .2s, box-shadow .2s; letter-spacing:.5px;
+    box-shadow:var(--shadow-gold), inset 0 1px 0 rgba(255,255,255,.4);
+  }
+  .checkout:hover:not(:disabled){transform:translateY(-2px)}
+  .checkout:disabled{opacity:.35; cursor:not-allowed}
+
+  .overlay{
+    position:fixed; inset:0; background:rgba(0,0,0,.65); backdrop-filter:blur(4px);
+    opacity:0; pointer-events:none; transition:opacity .3s; z-index:50;
+  }
+  .overlay.show{opacity:1; pointer-events:auto}
+
+  /* ============ MODAL ============ */
+  .modal{
+    position:fixed; inset:0; z-index:70; display:grid; place-items:center;
+    padding:20px; opacity:0; pointer-events:none; transition:opacity .3s;
+  }
+  .modal.open{opacity:1; pointer-events:auto}
+  .modal-inner{
+    position:relative; width:min(540px,100%);
+    background:linear-gradient(180deg, var(--surface), var(--bg-2));
+    border:1px solid var(--line); border-radius:22px; overflow:hidden;
+    transform:scale(.92); transition:transform .35s cubic-bezier(.4,0,.2,1);
+    box-shadow:var(--shadow);
+  }
+  .modal.open .modal-inner{transform:scale(1)}
+  .modal-media{
+    height:250px; background:linear-gradient(135deg, var(--c1, #2a241e), var(--c2, #1a1512));
+    position:relative; overflow:hidden; display:grid; place-items:center;
+  }
+  .modal-media .fallback-emoji{
+    font-size:100px; filter:drop-shadow(0 10px 24px rgba(0,0,0,.6)); z-index:1;
+  }
+  .modal-media img{
+    position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+    z-index:2; opacity:0; transition:opacity .4s;
+  }
+  .modal-media img.loaded{opacity:1}
+  .modal-body{padding:26px}
+  .modal-body h3{
+    font-size:1.6rem; color:var(--gold-2); margin-bottom:8px; font-style:italic;
+  }
+  .modal-body .desc{
+    color:var(--muted); font-size:.92rem; margin-bottom:20px; line-height:1.65;
+  }
+  .modal-foot{
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+    padding-top:16px; border-top:1px solid var(--line-soft);
+  }
+  .modal-close{
+    position:absolute; top:16px; right:16px; z-index:5;
+    width:38px; height:38px; border-radius:50%; display:grid; place-items:center;
+    background:rgba(0,0,0,.6); backdrop-filter:blur(8px); color:#fff; font-size:1rem;
+    transition:.2s;
+  }
+  .modal-close:hover{background:var(--red); transform:rotate(90deg)}
+
+  /* ============ TOAST ============ */
+  .toast{
+    position:fixed; bottom:32px; left:50%; transform:translate(-50%,120%);
+    background:linear-gradient(180deg, var(--card-2), var(--card));
+    border:1px solid var(--gold); color:var(--cream);
+    padding:14px 28px; border-radius:14px; font-size:.9rem; font-weight:600;
+    z-index:90; box-shadow:var(--shadow); transition:transform .45s cubic-bezier(.4,0,.2,1);
+    display:flex; align-items:center; gap:10px; max-width:90vw;
+    box-shadow:0 20px 40px -12px rgba(0,0,0,.9), 0 0 0 1px rgba(212,162,78,.2);
+  }
+  .toast.show{transform:translate(-50%,0)}
+
+  footer{
+    text-align:center; padding:48px 20px 40px; color:var(--muted); font-size:.84rem;
+    border-top:1px solid var(--line); background:var(--bg-2);
+  }
+  footer b{color:var(--gold-2); font-weight:700}
+  footer .footer-brand{
+    font-family:'Playfair Display', Georgia, serif; font-size:1.3rem;
+    color:var(--gold-2); margin-bottom:14px; font-style:italic;
+  }
+
+  @media(max-width:900px){
+    .mappa-grid{grid-template-columns:1fr}
+    .mappa-embed{height:350px}
+    .lista-pizzerie{max-height:none}
+  }
+  @media(max-width:768px){
+    .topnav a{display:none}
+    .brand .tagline{display:none}
+    .menu-toolbar{position:static; flex-direction:column; align-items:stretch}
+    .tabs{justify-content:center}
+    .grid{grid-template-columns:1fr}
+  }
+</style>
 </head>
 <body>
-  <h1>Pizzeria bella Napoli</h1>
 
-  <!-- elenco pizze -->
-  <div id="Pizze" class="tm-tab-content">
-    <h2>Pizze</h2>
-    <div class="tm-list">
+<header class="topbar">
+  <div class="brand">
+    <!-- LOGO SVG PROFESSIONALE: fetta di pizza stilizzata + monogramma -->
+    <svg class="logo" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Pizzeria">
+      <defs>
+        <linearGradient id="lgCrust" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#e8c583"/>
+          <stop offset="55%" stop-color="#d4a24e"/>
+          <stop offset="100%" stop-color="#a87b2a"/>
+        </linearGradient>
+        <linearGradient id="lgSlice" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#f5eee3"/>
+          <stop offset="100%" stop-color="#e2d3b8"/>
+        </linearGradient>
+        <linearGradient id="lgBg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#221c17"/>
+          <stop offset="100%" stop-color="#100d0a"/>
+        </linearGradient>
+      </defs>
+      <!-- cerchio di sfondo -->
+      <circle cx="32" cy="32" r="30" fill="url(#lgBg)" stroke="url(#lgCrust)" stroke-width="2"/>
+      <!-- fetta di pizza stilizzata -->
+      <path d="M32 12 L48 44 Q32 52 16 44 Z" fill="url(#lgSlice)" stroke="url(#lgCrust)" stroke-width="1.6" stroke-linejoin="round"/>
+      <!-- cornicione -->
+      <path d="M16 44 Q32 52 48 44" fill="none" stroke="url(#lgCrust)" stroke-width="3" stroke-linecap="round"/>
+      <!-- condimenti stilizzati -->
+      <circle cx="28" cy="28" r="2.4" fill="#c84040" opacity=".85"/>
+      <circle cx="37" cy="33" r="2.2" fill="#c84040" opacity=".85"/>
+      <circle cx="32" cy="38" r="1.8" fill="#7a9a4a" opacity=".9"/>
+      <circle cx="25" cy="36" r="1.6" fill="#7a9a4a" opacity=".9"/>
+      <!-- monogramma P in basso -->
+      <text x="32" y="57" text-anchor="middle" font-family="Georgia, serif"
+            font-size="9" font-weight="700" fill="#e8c583" letter-spacing="1">P</text>
+    </svg>
+    <div>
+      <h1>Pizzeria</h1>
+      <div class="tagline">Tradizione · Passione · Qualità</div>
+    </div>
+  </div>
+  <nav class="topnav">
+    <a href="#menu">Menu</a>
+    <a href="#mappa">Dove trovarci</a>
+    <button class="cart-btn" id="cartBtn">
+      🛒 Carrello <span class="badge" id="cartCount">0</span>
+    </button>
+  </nav>
+</header>
 
+<section class="hero">
+  <span class="hero-eyebrow">Autentica tradizione italiana</span>
+  <h2>Il gusto che sa di casa</h2>
+  <p>Impasti a lunga lievitazione, ingredienti selezionati e cottura in forno a legna. Ogni piatto racconta una storia di passione e territorio.</p>
+  <a href="#menu" class="cta">Scopri il menu <span>→</span></a>
+</section>
+
+<main id="menu" class="container">
+  <div class="menu-toolbar">
+    <div class="search-wrap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+      </svg>
+      <input id="searchInput" type="text" placeholder="Cerca un piatto...">
+    </div>
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-cat="Tutte">Tutte</button>
     </div>
   </div>
 
-  <!-- elenco dolci -->
-  <div id="Dolci" class="tm-tab-content">
-    <h2>Dolci</h2>
-    <div class="tm-list">
+  <div id="sezioniContainer"></div>
+  <p id="vuoto" class="empty hidden">Nessun piatto trovato. Prova con un'altra ricerca.</p>
+</main>
 
+<!-- ============ SEZIONE MAPPA PIZZERIE MESSINA ============ -->
+<section id="mappa" class="mappa-sezione">
+  <div class="mappa-header">
+    <h2>Le nostre pizzerie a Messina</h2>
+    <p>Dove trovarci in città. Clicca su una pizzeria per aprire il percorso su Google Maps.</p>
+  </div>
+  <div class="mappa-grid">
+    <div class="mappa-embed">
+      <!-- Mappa Google incorporata centrata su Messina con ricerca "pizzerie" -->
+      <iframe
+        src="https://maps.google.com/maps?q=pizzerie%20Messina&t=&z=13&ie=UTF8&iwloc=&output=embed"
+        title="Mappa delle pizzerie a Messina"
+        allowfullscreen
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+    <div class="lista-pizzerie">
+      <a class="pizzeria-item" href="https://www.google.com/maps/search/?api=1&query=L%27Orso+in+Duomo+Messina" target="_blank" rel="noopener">
+        <div class="pizzeria-icon">🏛️</div>
+        <div class="pizzeria-info">
+          <b>L'Orso in Duomo</b>
+          <span>Piazza Duomo · Pizza contemporanea</span>
+        </div>
+        <span class="pizzeria-arrow">↗</span>
+      </a>
+      <a class="pizzeria-item" href="https://www.google.com/maps/search/?api=1&query=Fratelli+La+Bufala+Messina" target="_blank" rel="noopener">
+        <div class="pizzeria-icon">🐃</div>
+        <div class="pizzeria-info">
+          <b>Fratelli La Bufala</b>
+          <span>Pizza napoletana · Terrazza</span>
+        </div>
+        <span class="pizzeria-arrow">↗</span>
+      </a>
+      <a class="pizzeria-item" href="https://www.google.com/maps/search/?api=1&query=Pizzeria+Salvo+Messina" target="_blank" rel="noopener">
+        <div class="pizzeria-icon">🍕</div>
+        <div class="pizzeria-info">
+          <b>Pizzeria Salvo</b>
+          <span>Via Risorgimento · Storica</span>
+        </div>
+        <span class="pizzeria-arrow">↗</span>
+      </a>
+      <a class="pizzeria-item" href="https://www.google.com/maps/search/?api=1&query=360+Gradi+Messina" target="_blank" rel="noopener">
+        <div class="pizzeria-icon">🔥</div>
+        <div class="pizzeria-info">
+          <b>360 Gradi</b>
+          <span>Via Consolare Pompea · Forno a legna</span>
+        </div>
+        <span class="pizzeria-arrow">↗</span>
+      </a>
+      <a class="pizzeria-item" href="https://www.google.com/maps/search/?api=1&query=PizzBurgh+Messina" target="_blank" rel="noopener">
+        <div class="pizzeria-icon">🍔</div>
+        <div class="pizzeria-info">
+          <b>PizzBurgh</b>
+          <span>Via Ettore Lombardo Pellegrino · Gourmet</span>
+        </div>
+        <span class="pizzeria-arrow">↗</span>
+      </a>
+      <a class="pizzeria-item" href="https://www.google.com/maps/search/?api=1&query=Pizzeria+del+Capitano+Messina" target="_blank" rel="noopener">
+        <div class="pizzeria-icon">⚓</div>
+        <div class="pizzeria-info">
+          <b>Pizzeria del Capitano</b>
+          <span>Via Marco Polo · Pizza al metro</span>
+        </div>
+        <span class="pizzeria-arrow">↗</span>
+      </a>
+      <a class="pizzeria-item" href="https://www.google.com/maps/search/?api=1&query=Panetteria+Focacceria+Francesco+Arena+Messina" target="_blank" rel="noopener">
+        <div class="pizzeria-icon">🥖</div>
+        <div class="pizzeria-info">
+          <b>Focacceria Francesco Arena</b>
+          <span>Viale San Martino · Pizza al taglio</span>
+        </div>
+        <span class="pizzeria-arrow">↗</span>
+      </a>
     </div>
   </div>
+</section>
 
-  <!-- elenco bevande -->
-  <div id="Bevande" class="tm-tab-content">
-    <h2>Bevande</h2>
-    <div class="tm-list">
-      <div class="tm-list-item">
-        <img src="img/espresso.png" alt="Image" class="tm-list-item-img">
-        <div class="tm-black-bg tm-list-item-text">
-          <h3 class="tm-list-item-name">Caff&egrave; Espresso <span class="tm-list-item-price">€2.50</span></h3>
-          <p class="tm-list-item-description">Miscela arabica di qualit&agrave; superiore.</p>
+<aside class="cart-panel" id="cartPanel">
+  <div class="cart-header">
+    <h3>Il tuo ordine</h3>
+    <button id="closeCart" aria-label="Chiudi">✕</button>
+  </div>
+  <div id="cartItems" class="cart-items"></div>
+  <div class="cart-footer">
+    <div class="totale"><span>Totale</span><span id="cartTotal">€0,00</span></div>
+    <button class="checkout" id="checkoutBtn" disabled>Procedi all'ordine</button>
+  </div>
+</aside>
+
+<div class="overlay" id="overlay"></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="modal-inner">
+    <button class="modal-close" id="modalClose" aria-label="Chiudi">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<footer>
+  <div class="footer-brand">Pizzeria</div>
+  <p>© 2026 <b>Pizzeria</b> · Messina · +39 090 123 4567</p>
+  <p style="margin-top:8px">Aperto tutti i giorni · 12:00 – 15:00 · 19:00 – 24:00</p>
+</footer>
+
+<script>
+/* =========================================================
+   DATI MENU - con foto Unsplash (CDN stabile) + fallback emoji
+   ========================================================= */
+const MENU = [
+  // ---------- ANTIPASTI ----------
+  { id:"a1", cat:"Antipasti", nome:"Bruschetta Classica", prezzo:4.50,
+    photo:"photo-1572695157366-5e585ab2b69f", emoji:"🍞", c:["#8a4a2b","#4d2614"],
+    badges:["veg"], desc:"Pane casereccio tostato, pomodoro fresco, aglio, basilico e olio EVO." },
+  { id:"a2", cat:"Antipasti", nome:"Burrata e Pachino", prezzo:8.00,
+    photo:"photo-1628088062854-d1870b4553da", emoji:"🧀", c:["#e8dcc4","#a8a083"],
+    badges:["veg","new"], desc:"Burrata pugliese D.O.P. con pomodorini di Pachino e basilico fresco." },
+  { id:"a3", cat:"Antipasti", nome:"Carpaccio di Manzo", prezzo:9.50,
+    photo:"photo-1544025162-d76694265947", emoji:"🥩", c:["#a03d3d","#5a1f1f"],
+    badges:[], desc:"Fettine sottili di manzo, rucola, scaglie di parmigiano e limone." },
+  { id:"a4", cat:"Antipasti", nome:"Frittatina Napoletana", prezzo:3.50,
+    photo:"photo-1541529086526-db283c563270", emoji:"🍳", c:["#c99a3c","#7a5a1f"],
+    badges:["new"], desc:"La classica frittatina: bucatini, besciamella, piselli e ragù." },
+
+  // ---------- PIZZE ----------
+  { id:"p1", cat:"Pizze", nome:"Margherita", prezzo:6.00,
+    photo:"photo-1574071318508-1cdbab80d002", emoji:"🍕", c:["#e2703a","#a63a1a"],
+    badges:["veg"], desc:"Pomodoro San Marzano, fiordilatte, basilico fresco, olio EVO." },
+  { id:"p2", cat:"Pizze", nome:"Marinara", prezzo:5.00,
+    photo:"photo-1513104890138-7c749659a591", emoji:"🍕", c:["#d95d39","#8a2f14"],
+    badges:["veg"], desc:"Pomodoro, aglio, origano, olio extravergine d'oliva." },
+  { id:"p3", cat:"Pizze", nome:"Diavola", prezzo:8.00,
+    photo:"photo-1565299624946-b28f40a0ae38", emoji:"🌶️", c:["#c0392b","#6b1a1a"],
+    badges:["hot"], desc:"Pomodoro, fiordilatte, salame piccante calabrese." },
+  { id:"p4", cat:"Pizze", nome:"Quattro Formaggi", prezzo:9.00,
+    photo:"photo-1571407970349-bc81e7e96d47", emoji:"🧀", c:["#e0b04a","#a87b2a"],
+    badges:["veg"], desc:"Fiordilatte, gorgonzola, provola affumicata, parmigiano 24 mesi." },
+  { id:"p5", cat:"Pizze", nome:"Capricciosa", prezzo:9.50,
+    photo:"photo-1571997478779-2adcbbe9ab2f", emoji:"🍕", c:["#cf7b3c","#8a461c"],
+    badges:[], desc:"Pomodoro, fiordilatte, prosciutto cotto, funghi, carciofi, olive." },
+  { id:"p6", cat:"Pizze", nome:"Bufala e Pachino", prezzo:10.00,
+    photo:"photo-1595854341625-f33ee10dbf94", emoji:"🍅", c:["#e05a4a","#8f2820"],
+    badges:["veg","new"], desc:"Pomodoro datterino, mozzarella di bufala D.O.P., basilico." },
+  { id:"p7", cat:"Pizze", nome:"Salsiccia e Friarielli", prezzo:9.50,
+    photo:"photo-1571407970349-bc81e7e96d47", emoji:"🥬", c:["#7a8b3c","#3f4a1e"],
+    badges:["new"], desc:"Fiordilatte, salsiccia paesana, friarielli saltati in padella." },
+
+  // ---------- PRIMI ----------
+  { id:"pr1", cat:"Primi", nome:"Spaghetti alle Vongole", prezzo:12.00,
+    photo:"photo-1551183053-bf91a1d81141", emoji:"🍝", c:["#d4c38a","#8a7a4a"],
+    badges:[], desc:"Spaghetti di Gragnano, vongole veraci, aglio, prezzemolo, vino bianco." },
+  { id:"pr2", cat:"Primi", nome:"Gnocchi alla Sorrentina", prezzo:10.00,
+    photo:"photo-1621996346565-e3dbc646d9a9", emoji:"🥟", c:["#d97a5a","#8a3a1f"],
+    badges:["veg"], desc:"Gnocchi di patate, pomodoro San Marzano, fiordilatte e basilico." },
+  { id:"pr3", cat:"Primi", nome:"Risotto ai Frutti di Mare", prezzo:13.50,
+    photo:"photo-1476124369491-e7addf5db371", emoji:"🦐", c:["#d4a85a","#7a5a2a"],
+    badges:[], desc:"Riso Carnaroli, gamberi, cozze, calamari e zafferano." },
+  { id:"pr4", cat:"Primi", nome:"Lasagna alla Bolognese", prezzo:11.00,
+    photo:"photo-1574894709920-11b28e7367e3", emoji:"🍲", c:["#a04030","#5a1a10"],
+    badges:[], desc:"Sfoglia all'uovo, ragù di manzo e maiale, besciamella e parmigiano." },
+
+  // ---------- SECONDI ----------
+  { id:"s1", cat:"Secondi", nome:"Parmigiana di Melanzane", prezzo:9.00,
+    photo:"photo-1621996346565-e3dbc646d9a9", emoji:"🍆", c:["#8a3a5a","#4a1f30"],
+    badges:["veg"], desc:"Melanzane fritte, pomodoro, fiordilatte, parmigiano e basilico." },
+  { id:"s2", cat:"Secondi", nome:"Saltimbocca alla Romana", prezzo:12.50,
+    photo:"photo-1544025162-d76694265947", emoji:"🥩", c:["#a06040","#5a2a1a"],
+    badges:[], desc:"Vitello, prosciutto crudo e salvia, sfumato al vino bianco." },
+  { id:"s3", cat:"Secondi", nome:"Branzino al Forno", prezzo:14.00,
+    photo:"photo-1519708227418-c8fd9a32b7a2", emoji:"🐟", c:["#5a8aa0","#2a4a5a"],
+    badges:[], desc:"Branzino fresco, patate, pomodorini, olive e erbe aromatiche." },
+  { id:"s4", cat:"Secondi", nome:"Polpette al Sugo", prezzo:8.50,
+    photo:"photo-1529042410759-befb1204b468", emoji:"🍝", c:["#a04030","#5a1a10"],
+    badges:[], desc:"Polpette di manzo e maiale in salsa di pomodoro, con pane casereccio." },
+
+  // ---------- CONTORNI ----------
+  { id:"c1", cat:"Contorni", nome:"Insalata Caprese", prezzo:6.00,
+    photo:"photo-1592417817098-8fd3d9eb14a5", emoji:"🥗", c:["#7aa04a","#3a5a1a"],
+    badges:["veg"], desc:"Mozzarella di bufala, pomodoro, basilico e olio EVO." },
+  { id:"c2", cat:"Contorni", nome:"Patatine Fritte", prezzo:4.00,
+    photo:"photo-1573080496219-bb080dd4f877", emoji:"🍟", c:["#d4a24a","#8a5a1a"],
+    badges:["veg"], desc:"Patatine fresche tagliate a mano, fritte croccanti." },
+  { id:"c3", cat:"Contorni", nome:"Verdure Grigliate", prezzo:5.00,
+    photo:"photo-1540420773420-3366772f4999", emoji:"🥦", c:["#7a9a4a","#3a5a1a"],
+    badges:["veg"], desc:"Melanzane, zucchine e peperoni grigliati con olio e origano." },
+
+  // ---------- DOLCI ----------
+  { id:"d1", cat:"Dolci", nome:"Tiramisù", prezzo:5.00,
+    photo:"photo-1571877227200-a0d98ea607e9", emoji:"🍰", c:["#8a5a2b","#4a2a10"],
+    badges:["veg"], desc:"Savoiardi, mascarpone, caffè espresso e cacao amaro." },
+  { id:"d2", cat:"Dolci", nome:"Babà al Rum", prezzo:4.00,
+    photo:"photo-1555507036-ab1f4038808a", emoji:"🍮", c:["#b07d2e","#6a4614"],
+    badges:["veg"], desc:"Pasta lievitata soffice imbevuta di sciroppo al rum." },
+  { id:"d3", cat:"Dolci", nome:"Panna Cotta", prezzo:4.50,
+    photo:"photo-1551024506-0bccd828d307", emoji:"🍧", c:["#d9b3d9","#8a6a8a"],
+    badges:["veg"], desc:"Crema di panna fresca con salsa calda ai frutti di bosco." },
+  { id:"d4", cat:"Dolci", nome:"Torta Caprese", prezzo:5.50,
+    photo:"photo-1578985545062-69928b1d9587", emoji:"🍫", c:["#5c3a16","#2a1808"],
+    badges:["veg"], desc:"Torta al cioccolato fondente e mandorle, senza farina." },
+  { id:"d5", cat:"Dolci", nome:"Gelato Artigianale", prezzo:4.00,
+    photo:"photo-1567206563064-6f60f40a2b57", emoji:"🍨", c:["#e8c583","#a87a3a"],
+    badges:["veg","new"], desc:"Tre gusti a scelta della nostra produzione giornaliera." },
+  { id:"d6", cat:"Dolci", nome:"Sfogliatella", prezzo:3.50,
+    photo:"photo-1555507036-ab1f4038808a", emoji:"🥐", c:["#d9a05b","#8a5a2a"],
+    badges:["veg"], desc:"Riccia o frolla, ripiena di ricotta e canditi. Servita calda." },
+
+  // ---------- BEVANDE ----------
+  { id:"b1", cat:"Bevande", nome:"Caffè Espresso", prezzo:2.50,
+    photo:"photo-1510707577719-ae7c14805e3a", emoji:"☕", c:["#4a2f1a","#1a0f08"],
+    badges:["veg"], desc:"Miscela arabica di qualità superiore, tostatura napoletana." },
+  { id:"b2", cat:"Bevande", nome:"Acqua Naturale", prezzo:1.50,
+    photo:"photo-1523362628745-0c100150b504", emoji:"💧", c:["#4f8fb0","#1f3f50"],
+    badges:["veg"], desc:"Bottiglia 50 cl, sorgente campana." },
+  { id:"b3", cat:"Bevande", nome:"Acqua Frizzante", prezzo:1.50,
+    photo:"photo-1523362628745-0c100150b504", emoji:"🫧", c:["#5aa0c0","#2a5060"],
+    badges:["veg"], desc:"Bottiglia 50 cl, con bollicine naturali." },
+  { id:"b4", cat:"Bevande", nome:"Coca-Cola", prezzo:3.00,
+    photo:"photo-1554866585-cd94860890b7", emoji:"🥤", c:["#8a1a1a","#4a0808"],
+    badges:[], desc:"Lattina 33 cl, servita ghiacciata." },
+  { id:"b5", cat:"Bevande", nome:"Birra Moretti", prezzo:4.00,
+    photo:"photo-1608270586620-248524c67de9", emoji:"🍺", c:["#c99a3c","#7a5a1a"],
+    badges:[], desc:"Bottiglia 33 cl, bionda italiana." },
+  { id:"b6", cat:"Bevande", nome:"Vino della Casa", prezzo:5.00,
+    photo:"photo-1510812431401-41d2bd2722f3", emoji:"🍷", c:["#8c1f3a","#4a0818"],
+    badges:[], desc:"Rosso o bianco, calice 0,15 L. Selezione del nostro sommelier." },
+  { id:"b7", cat:"Bevande", nome:"Limoncello", prezzo:3.50,
+    photo:"photo-1513558161293-cdaf765ed2fd", emoji:"🍋", c:["#d4c04a","#8a7a1a"],
+    badges:["veg"], desc:"Liquore artigianale ai limoni della costiera amalfitana." }
+];
+
+/* =========================================================
+   STATO E CONFIG
+   ========================================================= */
+const state = { categoria:"Tutte", ricerca:"", carrello:{} };
+const STORAGE_KEY = "pizzeriaMenuCart_v3";
+const CATEGORIE = ["Antipasti","Pizze","Primi","Secondi","Contorni","Dolci","Bevande"];
+const UNSPLASH_BASE = "https://images.unsplash.com/";
+const UNSPLASH_PARAMS = "?w=500&h=400&fit=crop&q=80&auto=format";
+
+/* =========================================================
+   UTILITIES
+   ========================================================= */
+const euro = n => "€" + n.toFixed(2).replace(".", ",");
+const trova = id => MENU.find(x => x.id === id);
+const $ = sel => document.querySelector(sel);
+const imgUrl = photo => UNSPLASH_BASE + photo + UNSPLASH_PARAMS;
+
+function mostraToast(msg){
+  const t = $("#toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove("show"), 2400);
+}
+
+/* =========================================================
+   RENDER MENU
+   ========================================================= */
+function renderMenu(){
+  const container = $("#sezioniContainer");
+  const vuoto = $("#vuoto");
+  const q = state.ricerca.toLowerCase().trim();
+
+  const filtrati = MENU.filter(item => {
+    const okCat = state.categoria === "Tutte" || item.cat === state.categoria;
+    const okSearch = !q || item.nome.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q);
+    return okCat && okSearch;
+  });
+
+  container.innerHTML = "";
+
+  if (filtrati.length === 0){
+    vuoto.classList.remove("hidden");
+    return;
+  }
+  vuoto.classList.add("hidden");
+
+  const gruppi = {};
+  CATEGORIE.forEach(c => gruppi[c] = []);
+  filtrati.forEach(item => { if (gruppi[item.cat]) gruppi[item.cat].push(item); });
+
+  CATEGORIE.forEach(cat => {
+    const piatti = gruppi[cat];
+    if (piatti.length === 0) return;
+
+    const sez = document.createElement("section");
+    sez.className = "sezione";
+    sez.id = "sez-" + cat;
+    sez.innerHTML = `
+      <div class="sezione-header">
+        <div class="sezione-title">
+          <h2>${cat}</h2>
+          <span class="sezione-count">${piatti.length} ${piatti.length === 1 ? 'piatto' : 'piatti'}</span>
+        </div>
+        <div class="sezione-line"></div>
+      </div>
+      <div class="grid"></div>
+    `;
+    container.appendChild(sez);
+
+    const grid = sez.querySelector(".grid");
+    piatti.forEach((item, i) => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.style.animationDelay = (i * 50) + "ms";
+      card.style.setProperty("--c1", item.c[0]);
+      card.style.setProperty("--c2", item.c[1]);
+      card.innerHTML = `
+        <div class="card-media" data-open="${item.id}">
+          <span class="media-fallback">${item.emoji}</span>
+          <img src="${imgUrl(item.photo)}" alt="${item.nome}" loading="lazy"
+               onload="this.classList.add('loaded')"
+               onerror="this.remove()">
+          <div class="badges">${renderBadges(item.badges)}</div>
+        </div>
+        <div class="card-body">
+          <h3>${item.nome}</h3>
+          <p class="desc">${item.desc}</p>
+          <div class="card-foot">
+            <span class="price">${euro(item.prezzo)}</span>
+            <button class="add-btn" data-add="${item.id}"><span class="plus">＋</span> Aggiungi</button>
+          </div>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+  });
+}
+
+function renderBadges(list){
+  const map = { veg:"badge-veg", hot:"badge-hot", new:"badge-new" };
+  const label = { veg:"Veg", hot:"Piccante", new:"Novità" };
+  return (list || []).map(b => `<span class="badge-tag ${map[b]}">${label[b]}</span>`).join("");
+}
+
+/* =========================================================
+   FILTRI E RICERCA
+   ========================================================= */
+function setupFiltri(){
+  const tabs = $("#tabs");
+  CATEGORIE.forEach(cat => {
+    const btn = document.createElement("button");
+    btn.className = "tab";
+    btn.dataset.cat = cat;
+    btn.textContent = cat;
+    tabs.appendChild(btn);
+  });
+
+  tabs.addEventListener("click", e => {
+    const btn = e.target.closest(".tab");
+    if (!btn) return;
+    document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+    btn.classList.add("active");
+    state.categoria = btn.dataset.cat;
+    renderMenu();
+  });
+
+  let timer;
+  $("#searchInput").addEventListener("input", e => {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      state.ricerca = e.target.value;
+      renderMenu();
+    }, 180);
+  });
+}
+
+/* =========================================================
+   CARRELLO
+   ========================================================= */
+function salvaCarrello(){
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.carrello)); } catch(e){}
+}
+function caricaCarrello(){
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) state.carrello = JSON.parse(raw) || {};
+  } catch(e){ state.carrello = {}; }
+}
+
+function aggiungiAlCarrello(id, qty = 1){
+  if (!trova(id)) return;
+  state.carrello[id] = (state.carrello[id] || 0) + qty;
+  salvaCarrello();
+  renderCarrello();
+  mostraToast(`✅ ${trova(id).nome} aggiunto`);
+}
+
+function cambiaQty(id, delta){
+  const attuale = state.carrello[id] || 0;
+  const nuova = attuale + delta;
+  if (nuova <= 0) delete state.carrello[id];
+  else state.carrello[id] = nuova;
+  salvaCarrello();
+  renderCarrello();
+}
+
+function totaleCarrello(){
+  return Object.entries(state.carrello)
+    .reduce((sum, [id, q]) => sum + (trova(id)?.prezzo || 0) * q, 0);
+}
+function pezziCarrello(){
+  return Object.values(state.carrello).reduce((s, q) => s + q, 0);
+}
+
+function renderCarrello(){
+  const box = $("#cartItems");
+  const ids = Object.keys(state.carrello);
+  const totale = totaleCarrello();
+  const pezzi = pezziCarrello();
+
+  $("#cartCount").textContent = pezzi;
+  $("#cartTotal").textContent = euro(totale);
+  $("#checkoutBtn").disabled = pezzi === 0;
+
+  if (ids.length === 0){
+    box.innerHTML = `<div class="cart-empty"><span class="big">🛒</span>Il tuo carrello è vuoto.<br>Aggiungi qualcosa di buono dal menu!</div>`;
+    return;
+  }
+
+  box.innerHTML = ids.map(id => {
+    const item = trova(id);
+    if (!item) return "";
+    const q = state.carrello[id];
+    return `
+      <div class="cart-row">
+        <img class="thumb" src="${imgUrl(item.photo)}" alt=""
+             onerror="this.style.display='none'">
+        <div class="info">
+          <b>${item.nome}</b>
+          <span>${euro(item.prezzo)} · ${euro(item.prezzo * q)}</span>
+        </div>
+        <div class="qty">
+          <button data-qty="${id}" data-delta="-1" aria-label="Riduci">−</button>
+          <span>${q}</span>
+          <button data-qty="${id}" data-delta="1" aria-label="Aumenta">+</button>
         </div>
       </div>
+    `;
+  }).join("");
+}
+
+/* =========================================================
+   PANNELLO CARRELLO
+   ========================================================= */
+function setupCartPanel(){
+  const panel = $("#cartPanel");
+  const overlay = $("#overlay");
+
+  const apri = () => { panel.classList.add("open"); overlay.classList.add("show"); };
+  const chiudi = () => { panel.classList.remove("open"); overlay.classList.remove("show"); };
+
+  $("#cartBtn").addEventListener("click", apri);
+  $("#closeCart").addEventListener("click", chiudi);
+  overlay.addEventListener("click", () => {
+    chiudi();
+    chiudiModale();
+  });
+
+  $("#cartItems").addEventListener("click", e => {
+    const btn = e.target.closest("button[data-qty]");
+    if (!btn) return;
+    cambiaQty(btn.dataset.qty, parseInt(btn.dataset.delta));
+  });
+
+  $("#checkoutBtn").addEventListener("click", () => {
+    if (pezziCarrello() === 0) return;
+    const totale = euro(totaleCarrello());
+    mostraToast(`🎉 Ordine confermato! Totale ${totale}`);
+    state.carrello = {};
+    salvaCarrello();
+    renderCarrello();
+    setTimeout(chiudi, 900);
+  });
+}
+
+/* =========================================================
+   AGGIUNTA RAPIDA + APERTURA MODALE
+   ========================================================= */
+function setupCardInteractions(){
+  document.addEventListener("click", e => {
+    const addBtn = e.target.closest("button[data-add]");
+    if (addBtn){
+      aggiungiAlCarrello(addBtn.dataset.add, 1);
+      return;
+    }
+    const media = e.target.closest("[data-open]");
+    if (media){
+      apriModale(media.dataset.open);
+    }
+  });
+}
+
+/* =========================================================
+   MODALE
+   ========================================================= */
+function apriModale(id){
+  const item = trova(id);
+  if (!item) return;
+
+  const content = $("#modalContent");
+  content.innerHTML = `
+    <div class="modal-media" style="--c1:${item.c[0]};--c2:${item.c[1]}">
+      <span class="fallback-emoji">${item.emoji}</span>
+      <img src="${imgUrl(item.photo)}" alt="${item.nome}"
+           onload="this.classList.add('loaded')"
+           onerror="this.remove()">
     </div>
-  </div>
+    <div class="modal-body">
+      <h3>${item.nome}</h3>
+      <p class="desc">${item.desc}</p>
+      <div class="badges" style="position:static; margin-bottom:18px">${renderBadges(item.badges)}</div>
+      <div class="modal-foot">
+        <span class="price" style="font-size:1.8rem">${euro(item.prezzo)}</span>
+        <button class="add-btn" data-modal-add="${item.id}"
+          style="padding:13px 24px; font-size:.92rem">
+          <span class="plus">＋</span> Aggiungi al carrello
+        </button>
+      </div>
+    </div>
+  `;
+
+  $("#modal").classList.add("open");
+  $("#overlay").classList.add("show");
+
+  content.querySelector("[data-modal-add]").addEventListener("click", () => {
+    aggiungiAlCarrello(item.id, 1);
+    chiudiModale();
+  });
+}
+
+function chiudiModale(){
+  $("#modal").classList.remove("open");
+  if (!$("#cartPanel").classList.contains("open")) $("#overlay").classList.remove("show");
+}
+
+function setupModale(){
+  $("#modalClose").addEventListener("click", chiudiModale);
+  $("#modal").addEventListener("click", e => { if (e.target.id === "modal") chiudiModale(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") chiudiModale(); });
+}
+
+/* =========================================================
+   INIT
+   ========================================================= */
+function init(){
+  caricaCarrello();
+  setupFiltri();
+  renderMenu();
+  renderCarrello();
+  setupCartPanel();
+  setupCardInteractions();
+  setupModale();
+
+  console.log(
+    "%c🍕 Pizzeria",
+    "font-size:20px; color:#d4a24e; font-weight:bold; font-family:Georgia"
+  );
+  console.log(
+    `%c${MENU.length} piatti · ${CATEGORIE.length} sezioni · Mappa pizzerie Messina inclusa`,
+    "color:#9b8f80; font-style:italic"
+  );
+}
+
+document.addEventListener("DOMContentLoaded", init);
+</script>
 </body>
 </html>
